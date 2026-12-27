@@ -28,6 +28,7 @@ const state = {
   projectQuery: '',
   shayariTag: 'All',
   shayariLang: 'All',
+  spotlightIndex: 0,
   activeShareShayari: null,
   toastTimer: null,
 };
@@ -133,10 +134,17 @@ function initNavigation() {
     const y = window.scrollY;
     header?.classList.toggle('is-scrolled', y > 24);
 
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+
     if (progress) {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0;
-      progress.style.width = `${pct}%`;
+      progress.style.width = `${ratio * 100}%`;
+    }
+
+    const ring = $('#progress-ring-fill');
+    if (ring) {
+      const circumference = 125.66;
+      ring.style.strokeDashoffset = String(circumference - ratio * circumference);
     }
   }, { passive: true });
 
@@ -166,6 +174,22 @@ function initNavigation() {
       closeShareModal();
     }
   });
+}
+
+/* ==================== Cursor Spotlight Glow on Cards ==================== */
+function initCardSpotlight() {
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+  document.addEventListener(
+    'pointermove',
+    (e) => {
+      const card = e.target.closest?.('.info-card, .skill-group, .project-card, .shayari-card, .channel-card');
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    },
+    { passive: true }
+  );
 }
 
 /* ==================== Reveal on Scroll ==================== */
@@ -550,13 +574,24 @@ function formatShayariForShare(item) {
 function renderSpotlight(shayaris = []) {
   const box = $('#shayari-spotlight');
   if (!box || !shayaris.length) return;
-  const featured = shayaris.find((s) => s.featured) || shayaris[0];
+  const idx = ((state.spotlightIndex % shayaris.length) + shayaris.length) % shayaris.length;
+  const featured = shayaris[idx];
   const encoded = encodeURIComponent(formatShayariForShare(featured));
+  const scriptClass = `script-${featured.script || 'latin'}`;
+  const langAttr =
+    featured.script === 'urdu'
+      ? 'lang="ur" dir="rtl"'
+      : featured.script === 'devanagari'
+        ? 'lang="hi"'
+        : featured.script === 'gurmukhi'
+          ? 'lang="pa"'
+          : '';
 
   box.innerHTML = `
     <div class="spotlight-quote-mark" aria-hidden="true">“</div>
-    <span class="spotlight-label">Featured Verse · ${escapeHtml(featured.language)}</span>
-    <p class="spotlight-text">${escapeHtml(featured.text)}</p>
+    <span class="spotlight-label">Featured Verse · ${escapeHtml(featured.language)} · ${idx + 1}/${shayaris.length}</span>
+    <p class="spotlight-text ${escapeHtml(scriptClass)}" ${langAttr}>${escapeHtml(featured.text)}</p>
+    <div class="spotlight-rule" aria-hidden="true"></div>
     <p class="spotlight-author">— Karanveer Singh</p>
     <div class="shayari-actions" style="justify-content:center;border-top:none;padding-top:0;">
       <button type="button" class="action-btn" data-copy-id="${escapeHtml(featured.id)}">
@@ -564,11 +599,21 @@ function renderSpotlight(shayaris = []) {
         <span>Copy Verse</span>
       </button>
       <a class="action-btn is-whatsapp" href="https://wa.me/?text=${encoded}" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         <span>WhatsApp</span>
       </a>
       <button type="button" class="action-btn is-instagram" data-share-id="${escapeHtml(featured.id)}">
-        <span>Create Insta Card</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+        <span>Insta Card</span>
       </button>
+      ${
+        shayaris.length > 1
+          ? `<button type="button" class="action-btn" data-next-verse="true" aria-label="Next featured verse">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              <span>Next Verse</span>
+            </button>`
+          : ''
+      }
     </div>
   `;
 }
@@ -590,14 +635,18 @@ function renderShayaris() {
   }
 
   grid.innerHTML = filtered
-    .map((item) => {
+    .map((item, i) => {
+      const num = String(i + 1).padStart(2, '0');
       const scriptClass = `script-${item.script || 'latin'}`;
       const shareText = encodeURIComponent(formatShayariForShare(item));
       return `
       <article class="shayari-card">
         <div>
           <div class="shayari-card-top">
-            <span class="shayari-lang-badge">${escapeHtml(item.language)}</span>
+            <span class="shayari-index-wrap">
+              <span class="shayari-index" aria-hidden="true">${num}</span>
+              <span class="shayari-lang-badge">${escapeHtml(item.language)}</span>
+            </span>
             <div class="shayari-tags">
               ${(item.tags || []).map((t) => `<span class="shayari-tag">#${escapeHtml(t)}</span>`).join('')}
             </div>
@@ -612,9 +661,11 @@ function renderShayaris() {
               <span>Copy</span>
             </button>
             <a class="action-btn is-whatsapp" href="https://wa.me/?text=${shareText}" target="_blank" rel="noopener noreferrer" aria-label="Share shayari on WhatsApp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
               <span>WhatsApp</span>
             </a>
             <button type="button" class="action-btn is-instagram" data-share-id="${escapeHtml(item.id)}" aria-label="Create Instagram share card">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
               <span>Insta Card</span>
             </button>
           </div>
@@ -647,8 +698,15 @@ function initShayariControls() {
     });
   });
 
-  // Event delegation for Copy & Share Card buttons in spotlight + grid
+  // Event delegation for Copy, Share Card & Next Verse buttons in spotlight + grid
   $('#shayari')?.addEventListener('click', (e) => {
+    const nextBtn = e.target.closest('[data-next-verse]');
+    if (nextBtn) {
+      state.spotlightIndex += 1;
+      renderSpotlight(state.content?.shayaris || []);
+      return;
+    }
+
     const copyBtn = e.target.closest('[data-copy-id]');
     if (copyBtn) {
       const id = copyBtn.getAttribute('data-copy-id');
@@ -895,6 +953,7 @@ function initContact() {
 async function init() {
   initTheme();
   initNavigation();
+  initCardSpotlight();
   initReveals();
   initProjectControls();
   initShayariControls();
@@ -910,6 +969,8 @@ async function init() {
     const data = await res.json();
     state.content = data;
 
+    const featuredIdx = (data.shayaris || []).findIndex((s) => s.featured);
+    state.spotlightIndex = featuredIdx >= 0 ? featuredIdx : 0;
     renderContent(data);
     renderSpotlight(data.shayaris || []);
     renderShayaris();

@@ -111,54 +111,59 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <!-- Tactile film grain overlay (pure CSS, zero network cost) -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
   <!-- Reading / Scroll Progress Line -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Sticky Navigation Header -->
+  <!-- Floating Glass Navigation Header -->
   <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Karanveer Singh Home">
-        <span class="brand-mark" aria-hidden="true">KS</span>
-        <span class="brand-text">Karanveer<span class="brand-dot">.</span></span>
-      </a>
+    <div class="header-shell">
+      <div class="header-inner">
+        <a href="#top" class="brand" aria-label="Karanveer Singh Home">
+          <span class="brand-mark" aria-hidden="true">KS</span>
+          <span class="brand-text">Karanveer<span class="brand-dot">.</span></span>
+        </a>
 
-      <nav class="nav-desktop" aria-label="Primary navigation">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#work" class="nav-link">Work</a>
-        <a href="#shayari" class="nav-link">Shayari</a>
-        <a href="#instagram" class="nav-link">Social</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
+        <nav class="nav-desktop" aria-label="Primary navigation">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#work" class="nav-link">Work</a>
+          <a href="#shayari" class="nav-link">Shayari</a>
+          <a href="#instagram" class="nav-link">Social</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
 
-      <div class="header-actions">
-        <button
-          type="button"
-          class="theme-toggle"
-          id="theme-toggle"
-          aria-label="Toggle dark and light theme"
-          title="Toggle theme"
-        >
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
+        <div class="header-actions">
+          <button
+            type="button"
+            class="theme-toggle"
+            id="theme-toggle"
+            aria-label="Toggle dark and light theme"
+            title="Toggle theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
 
-        <button
-          type="button"
-          class="menu-toggle"
-          id="menu-toggle"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -262,6 +267,26 @@
         <span class="scroll-line" aria-hidden="true"></span>
       </a>
     </section>
+
+    <!-- ==================== DISCIPLINES MARQUEE RIBBON ==================== -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Python</span><i class="marquee-sep">✦</i>
+        <span>AI &amp; Machine Learning</span><i class="marquee-sep">✦</i>
+        <span>Flask &amp; REST APIs</span><i class="marquee-sep">✦</i>
+        <span>Data Support @ IIT Ropar</span><i class="marquee-sep">✦</i>
+        <span>Cybersecurity</span><i class="marquee-sep">✦</i>
+        <span>Hindi · Punjabi · Urdu Shayari</span><i class="marquee-sep">✦</i>
+        <span>Web Engineering</span><i class="marquee-sep">✦</i>
+        <span>Python</span><i class="marquee-sep">✦</i>
+        <span>AI &amp; Machine Learning</span><i class="marquee-sep">✦</i>
+        <span>Flask &amp; REST APIs</span><i class="marquee-sep">✦</i>
+        <span>Data Support @ IIT Ropar</span><i class="marquee-sep">✦</i>
+        <span>Cybersecurity</span><i class="marquee-sep">✦</i>
+        <span>Hindi · Punjabi · Urdu Shayari</span><i class="marquee-sep">✦</i>
+        <span>Web Engineering</span><i class="marquee-sep">✦</i>
+      </div>
+    </div>
 
     <!-- ==================== ABOUT ME ==================== -->
     <section class="section section-alt" id="about" aria-labelledby="about-heading">
@@ -584,8 +609,12 @@
         <a href="#contact">Contact</a>
       </nav>
 
-      <a href="#top" class="back-to-top" aria-label="Back to top" title="Back to top">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+      <a href="#top" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+        <svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true">
+          <circle class="progress-ring-bg" cx="22" cy="22" r="20" />
+          <circle class="progress-ring-fill" id="progress-ring-fill" cx="22" cy="22" r="20" />
+        </svg>
+        <svg class="arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
       </a>
     </div>
   </footer>
