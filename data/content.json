@@ -1,0 +1,307 @@
+{
+  "site": {
+    "url": "https://karanveersinghmassan.github.io",
+    "title": "Karanveer Singh | Developer, Creator & Shayari Writer",
+    "description": "Official portfolio of Karanveer Singh — B.Sc (Hons) Computer Science graduate, Data Support Executive at IIT Ropar, Python & AI/ML developer, web creator, and shayari writer.",
+    "author": "Karanveer Singh",
+    "ogImage": "https://karanveersinghmassan.github.io/assets/og-image.png"
+  },
+  "profile": {
+    "name": "Karanveer Singh",
+    "firstName": "Karanveer",
+    "lastName": "Singh",
+    "initials": "KS",
+    "role": "Data Support Executive @ IIT Ropar",
+    "roles": [
+      "Data Support Executive @ IIT Ropar",
+      "Python & AI/ML Developer",
+      "Full-Stack Web Creator",
+      "Shayari & Poetry Writer"
+    ],
+    "location": "Punjab, India",
+    "education": "B.Sc (Hons) Computer Science Graduate",
+    "tagline": "Building intelligent software by day, crafting timeless verses by night.",
+    "subtagline": "Computer Science graduate working with data, Python, AI/ML, and Flask web apps — with a heart rooted in Hindi, Punjabi, Urdu, and English shayari.",
+    "avatarUrl": "https://avatars.githubusercontent.com/u/174887735?v=4",
+    "email": "veer18119@gmail.com",
+    "availability": "Open to AI/ML, Backend & Security Roles",
+    "github": {
+      "username": "karanveersinghmassan",
+      "url": "https://github.com/karanveersinghmassan"
+    },
+    "linkedin": {
+      "handle": "karanveer-singh-a67613288",
+      "url": "https://www.linkedin.com/in/karanveer-singh-a67613288"
+    },
+    "instagram": {
+      "handle": "@singh_karanveer1",
+      "url": "https://www.instagram.com/singh_karanveer1",
+      "bio": "Code, thoughts & late-night shayari. Building in public and writing what words often hide."
+    }
+  },
+  "about": {
+    "headline": "Bridging analytical engineering with expressive storytelling.",
+    "paragraphs": [
+      "I'm Karanveer Singh, a B.Sc (Hons) Computer Science graduate currently working as a Data Support Executive at IIT Ropar. I love turning raw data into clear insights, shipping practical machine learning and Flask web applications, and learning how systems work under the hood so I can build them more securely.",
+      "Beyond terminals and datasets, writing is where I slow down. I express emotion, philosophy, and everyday reflections through shayari in English, Hinglish, Hindi, Punjabi, and Urdu. Whether it's a clean REST API or a quiet two-line sher, I care deeply about craft and honesty."
+    ],
+    "highlights": [
+      {
+        "title": "Data Support Executive",
+        "org": "IIT Ropar",
+        "period": "Current",
+        "type": "Experience",
+        "summary": "Supporting academic and operational data workflows, maintaining clean datasets, reporting, and exploring automation with Python."
+      },
+      {
+        "title": "B.Sc (Hons) Computer Science",
+        "org": "Computer Science Graduate",
+        "period": "Completed",
+        "type": "Education",
+        "summary": "Strong foundation in programming, algorithms, databases, web development, artificial intelligence, and cybersecurity principles."
+      },
+      {
+        "title": "Creative Writer & Poet",
+        "org": "@singh_karanveer1",
+        "period": "Ongoing",
+        "type": "Creative",
+        "summary": "Writing original shayari and reflections on life, love, resilience, and solitude across English, Hinglish, Hindi, Punjabi, and Urdu."
+      }
+    ],
+    "skills": [
+      {
+        "group": "Languages",
+        "items": ["Python", "JavaScript", "HTML5", "CSS3", "SQL"]
+      },
+      {
+        "group": "AI & Machine Learning",
+        "items": ["scikit-learn", "TensorFlow", "PyTorch", "OpenCV", "NumPy", "Pandas", "Matplotlib", "Seaborn"]
+      },
+      {
+        "group": "Web & Databases",
+        "items": ["Flask", "REST APIs", "Tailwind CSS", "Bootstrap", "MongoDB", "MySQL", "GitHub Pages"]
+      },
+      {
+        "group": "Cybersecurity & Tools",
+        "items": ["Kali Linux", "Wireshark", "Burp Suite", "Nmap", "Git", "VS Code"]
+      }
+    ]
+  },
+  "featuredOverrides": {
+    "INDIA.AI": {
+      "displayName": "Glucose Check — Diabetes Risk Prediction",
+      "description": "Full-stack diabetes risk assessment app powered by a Flask REST API serving a trained scikit-learn model with a responsive web frontend.",
+      "category": "AI / ML",
+      "featured": true,
+      "tags": ["Python", "Flask", "scikit-learn", "REST API"]
+    },
+    "AIML": {
+      "displayName": "AI & Machine Learning Lab",
+      "description": "Hands-on collection of ML and deep learning datasets plus a Flask & TensorFlow prediction app covering heart disease risk, housing, flood, and sports analytics.",
+      "category": "AI / ML",
+      "featured": true,
+      "tags": ["Python", "TensorFlow", "Pandas", "Flask"]
+    },
+    "https-singhlh.github.io": {
+      "displayName": "Singh Learning Platform",
+      "description": "Live multi-page educational web portal designed to help computer science students navigate BCA, B.Sc, B.Tech, and MCA semester resources.",
+      "category": "Web Dev",
+      "featured": true,
+      "liveUrl": "https://karanveersinghmassan.github.io/https-singhlh.github.io/",
+      "tags": ["HTML5", "CSS3", "JavaScript", "GitHub Pages"]
+    },
+    "my-project---1": {
+      "displayName": "Singh Learning Hub (Full Archive)",
+      "description": "Comprehensive frontend archive featuring 100+ structured subject pages, course tracks, and certification guides built with semantic HTML, CSS, and JS.",
+      "category": "Web Dev",
+      "featured": true,
+      "tags": ["HTML5", "CSS3", "JavaScript"]
+    },
+    "ai-project": {
+      "displayName": "AI Project Prototype",
+      "description": "Early experimental repository exploring AI application workflows and prototype architecture.",
+      "category": "Experiments",
+      "featured": false,
+      "tags": ["AI", "Prototype"]
+    },
+    "ai-pro1": {
+      "displayName": "AI Pro 1",
+      "description": "Sandbox repository reserved for upcoming artificial intelligence experiments and model demos.",
+      "category": "Experiments",
+      "featured": false,
+      "tags": ["AI", "Sandbox"]
+    },
+    "karanveersinghmassan": {
+      "displayName": "GitHub Profile README",
+      "description": "Custom dynamic profile README showcasing skills, education, IIT Ropar role, and live GitHub stats.",
+      "category": "Experiments",
+      "featured": false,
+      "tags": ["Markdown", "Branding"]
+    }
+  },
+  "fallbackRepos": [
+    {
+      "name": "INDIA.AI",
+      "description": "Full-stack diabetes risk assessment app powered by a Flask REST API serving a trained scikit-learn model.",
+      "html_url": "https://github.com/karanveersinghmassan/INDIA.AI",
+      "homepage": "",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-09-10T06:32:16Z",
+      "fork": false
+    },
+    {
+      "name": "AIML",
+      "description": "Artificial Intelligence & Machine Learning datasets and TensorFlow/Flask prediction prototypes.",
+      "html_url": "https://github.com/karanveersinghmassan/AIML",
+      "homepage": "",
+      "language": "Python",
+      "stargazers_count": 0,
+      "forks_count": 1,
+      "updated_at": "2026-08-13T05:19:52Z",
+      "fork": false
+    },
+    {
+      "name": "https-singhlh.github.io",
+      "description": "Singh Learning Platform — live multi-page web portal for computer science students.",
+      "html_url": "https://github.com/karanveersinghmassan/https-singhlh.github.io",
+      "homepage": "https://karanveersinghmassan.github.io/https-singhlh.github.io/",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-02T05:28:56Z",
+      "fork": false
+    },
+    {
+      "name": "my-project---1",
+      "description": "Singh Learning Platform full archive with 100+ CS subject pages and certification guides.",
+      "html_url": "https://github.com/karanveersinghmassan/my-project---1",
+      "homepage": "",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2025-07-14T07:45:48Z",
+      "fork": false
+    },
+    {
+      "name": "ai-project",
+      "description": "Experimental AI application prototype repository.",
+      "html_url": "https://github.com/karanveersinghmassan/ai-project",
+      "homepage": "",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2025-07-17T13:01:15Z",
+      "fork": false
+    },
+    {
+      "name": "ai-pro1",
+      "description": "Sandbox repository for upcoming AI experiments.",
+      "html_url": "https://github.com/karanveersinghmassan/ai-pro1",
+      "homepage": "",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2025-07-17T13:07:18Z",
+      "fork": false
+    },
+    {
+      "name": "karanveersinghmassan",
+      "description": "GitHub profile README for Karanveer Singh.",
+      "html_url": "https://github.com/karanveersinghmassan/karanveersinghmassan",
+      "homepage": "",
+      "language": null,
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2025-07-14T08:17:46Z",
+      "fork": false
+    }
+  ],
+  "shayariNote": "Sample starter shayaris are pre-loaded so every language and tag filter works right away. Replace any item in this list with your own original verses anytime — no code changes needed!",
+  "shayaris": [
+    {
+      "id": "sh-1",
+      "title": "Silent Code & Verse",
+      "text": "Kuch baatein code ki tarah khamosh chalti hain,\nDil mein chhupi rehti hain par duniya badalti hain.\n\nHar error se humne ek naya raasta seekha,\nKhamoshi mein hi lafzon ka asli jaadu dekha.",
+      "language": "Hinglish",
+      "script": "latin",
+      "tags": ["Life", "Motivational"],
+      "featured": true,
+      "isPlaceholder": true
+    },
+    {
+      "id": "sh-2",
+      "title": "राहों का हौसला",
+      "text": "राहें चाहे कितनी भी मुश्किल हों, चलना मत छोड़ना,\nरात जितनी गहरी होती है, सुबह उतनी ही पास होती है।\nखुद पर यक़ीन रखो यारों, वक़्त भी झुकता है,\nजब कोशिशें सच्ची और मंज़िल खास होती है।",
+      "language": "Hindi",
+      "script": "devanagari",
+      "tags": ["Motivational", "Life"],
+      "featured": false,
+      "isPlaceholder": true
+    },
+    {
+      "id": "sh-3",
+      "title": "ਖ਼ਾਮੋਸ਼ੀ ਦੇ ਅੱਖਰ",
+      "text": "ਕਈ ਗੱਲਾਂ ਲਫ਼ਜ਼ਾਂ ਤੋਂ ਬਿਨਾਂ ਵੀ ਸਮਝ ਆ ਜਾਂਦੀਆਂ ਨੇ,\nਜੋ ਅੱਖਾਂ ਵਿੱਚ ਲੁਕੀਆਂ ਹੋਣ, ਉਹ ਦਿਲ ਤੱਕ ਪਹੁੰਚ ਜਾਂਦੀਆਂ ਨੇ।\nਸਮੇਂ ਦੇ ਨਾਲ ਸਭ ਬਦਲ ਜਾਂਦਾ ਹੈ ਇੱਥੇ,\nਬਸ ਸੱਚੀਆਂ ਯਾਦਾਂ ਹੀ ਰੂਹ ਵਿੱਚ ਵੱਸ ਜਾਂਦੀਆਂ ਨੇ।",
+      "language": "Punjabi",
+      "script": "gurmukhi",
+      "tags": ["Sad", "Life"],
+      "featured": false,
+      "isPlaceholder": true
+    },
+    {
+      "id": "sh-4",
+      "title": "دل کی خاموشی",
+      "text": "چپ رہنا بھی ایک فن ہے اس شور بھری دنیا میں،\nہر درد کو لفظوں کا لباس نہیں دیا جاتا۔\nکچھ لوگ بس خاموشی سے یاد رہ جاتے ہیں،\nہر رشتے کو ناموں کا پابند نہیں کیا جاتا۔",
+      "language": "Urdu",
+      "script": "urdu",
+      "tags": ["Sad", "Love"],
+      "featured": false,
+      "isPlaceholder": true
+    },
+    {
+      "id": "sh-5",
+      "title": "Unspoken Distance",
+      "text": "We spoke in half-finished sentences and quiet glances,\nHoping silence would carry what courage forgot to say.\nYet even in the miles between who we were and became,\nA single gentle memory still knows the way back home.",
+      "language": "English",
+      "script": "latin",
+      "tags": ["Love", "Sad"],
+      "featured": false,
+      "isPlaceholder": true
+    },
+    {
+      "id": "sh-6",
+      "title": "Safar Apna",
+      "text": "Log kehte hain manzil door hai, main kehta hoon safar khaas hai,\nGir kar sambhalne ka hunar hi sabse bada vishwas hai.\nKal kya hoga yeh soch kar aaj mat gawana,\nJo pal tere haath mein hai, wahi sabse lajawab hai.",
+      "language": "Hinglish",
+      "script": "latin",
+      "tags": ["Motivational", "Life"],
+      "featured": false,
+      "isPlaceholder": true
+    }
+  ],
+  "instagramPreviews": [
+    {
+      "label": "Featured Verse",
+      "caption": "Kuch baatein code ki tarah khamosh chalti hain...",
+      "theme": "gold"
+    },
+    {
+      "label": "Late-Night Build",
+      "caption": "Python, Flask & ML experiments in the lab.",
+      "theme": "blue"
+    },
+    {
+      "label": "Daily Reflection",
+      "caption": "Life, resilience & unfiltered thoughts.",
+      "theme": "slate"
+    }
+  ],
+  "contact": {
+    "heading": "Let's build something meaningful — or just talk poetry.",
+    "subheading": "Open to AI/ML, backend, cybersecurity opportunities, freelance web collaborations, and fellow writers.",
+    "formspreeEndpoint": "",
+    "emailjsSetupNote": "Paste your Formspree form URL (e.g. https://formspree.io/f/yourFormId) into data/content.json -> contact.formspreeEndpoint to activate direct submissions. Until then, the form opens your email client pre-filled to veer18119@gmail.com."
+  }
+}
